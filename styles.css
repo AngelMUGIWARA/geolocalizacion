@@ -1,0 +1,244 @@
+/* =========================================================================
+   PWA Geolocalización Consciente — styles.css
+   Tema oscuro #0f172a (background_color / theme_color del manifest)
+   ========================================================================= */
+
+:root {
+  --color-fondo: #0f172a;
+  --color-tarjeta: #1e293b;
+  --color-borde: #334155;
+  --color-texto: #e2e8f0;
+  --color-texto-suave: #94a3b8;
+  --color-acento: #38bdf8;
+  --color-peligro: #f87171;
+  --color-exito: #4ade80;
+  --color-alerta: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+}
+
+/* Sin esta regla, el atributo hidden no oculta elementos con display explícito */
+[hidden] {
+  display: none !important;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.autor {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Tarjeta de pre-permiso (UX ética) */
+.aviso {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 1px var(--color-acento) inset;
+}
+
+.aviso p {
+  color: var(--color-texto-suave);
+}
+
+/* Plan B: selector manual de zona */
+.alerta {
+  border-color: var(--color-alerta);
+  box-shadow: 0 0 0 1px var(--color-alerta) inset;
+}
+
+.descripcion {
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-acento);
+  color: #0f172a;
+  transition: filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.secundario {
+  background: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+}
+
+.estado {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  color: var(--color-acento);
+}
+
+.estado.error {
+  color: var(--color-peligro);
+}
+
+.estado.ok {
+  color: var(--color-exito);
+}
+
+/* Indicador de calidad de señal (coords.accuracy) */
+.etiqueta {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.etiqueta.alta {
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--color-exito);
+  border: 1px solid var(--color-exito);
+}
+
+.etiqueta.aproximada {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--color-alerta);
+  border: 1px solid var(--color-alerta);
+}
+
+/* Datos normalizados de la posición */
+.datos {
+  margin: 0;
+}
+
+.datos div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.datos div:last-child {
+  border-bottom: none;
+}
+
+.datos dt {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.datos dd {
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* Formulario del Plan B */
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+#btn-guardar-zona {
+  margin-top: 12px;
+}
+
+details {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+details li {
+  margin-bottom: 6px;
+}

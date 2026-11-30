@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Geolocalización consciente: pre-permiso, indicador de precisión y plan B manual.">
+  <title>Geolocalización Consciente PWA</title>
+
+  <!-- Rutas relativas (./) obligatorias para GitHub Pages -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Geolocalización Consciente <span class="autor">José Angel Nuñez Lucena</span></h1>
+  </header>
+
+  <main>
+    <!-- ---------------------------------------------------------------
+         1. ACTIVACIÓN BAJO DEMANDA
+         getCurrentPosition() NUNCA se invoca en DOMContentLoaded:
+         la lectura solo nace de un clic directo del usuario (regla iOS).
+         --------------------------------------------------------------- -->
+    <section class="card">
+      <h2>Adjuntar ubicación al reporte</h2>
+      <p class="descripcion">
+        Solo obtendremos tu coordenada cuando tú lo pidas. La usaremos para
+        etiquetar tu reporte técnico y calcular la sucursal más cercana.
+      </p>
+      <div class="controles">
+        <button id="btn-adjuntar-ubicacion" type="button">Adjuntar mi ubicación</button>
+        <button id="btn-sucursales" type="button" class="secundario">Buscar sucursales cercanas</button>
+      </div>
+      <p id="mensaje-estado" class="estado">Sin lectura de ubicación todavía.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         2. EXPLICACIÓN CONTEXTUAL (PRE-PERMISO) — oculta por defecto
+         Solo se muestra si el estado del permiso es 'prompt'.
+         Aún NO se toca navigator.geolocation hasta que el usuario confirme.
+         --------------------------------------------------------------- -->
+    <section id="aviso-geo" class="card aviso" hidden>
+      <h2>¿Por qué necesitamos tu ubicación?</h2>
+      <p>
+        Necesitamos tu ubicación aproximada para adjuntar las coordenadas al
+        reporte técnico y calcular la sucursal más cercana. Tu posición se usa
+        localmente en este dispositivo y no se envía a servidores externos.
+      </p>
+      <div class="controles">
+        <button id="btn-confirmar-geo" type="button">Compartir mi ubicación</button>
+        <button id="btn-cancelar-geo" type="button" class="secundario">Cancelar</button>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         3. RESULTADO + INDICADOR DE CALIDAD DE SEÑAL (coords.accuracy)
+         --------------------------------------------------------------- -->
+    <section id="resultado-geo" class="card" hidden>
+      <h2>Coordenadas obtenidas</h2>
+      <p id="etiqueta-precision" class="etiqueta">—</p>
+      <dl class="datos">
+        <div>
+          <dt>Latitud</dt>
+          <dd id="dato-latitud">—</dd>
+        </div>
+        <div>
+          <dt>Longitud</dt>
+          <dd id="dato-longitud">—</dd>
+        </div>
+        <div>
+          <dt>Margen de error (accuracy)</dt>
+          <dd id="dato-precision">—</dd>
+        </div>
+        <div>
+          <dt>Marca de tiempo</dt>
+          <dd id="dato-timestamp">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         4. PLAN B OBLIGATORIO (DEGRADACIÓN ELEGANTE)
+         Se activa si el permiso está denegado, si hay TIMEOUT,
+         si no hay GPS / red, o si el navegador no soporta la API.
+         La aplicación NUNCA debe quedar bloqueada.
+         --------------------------------------------------------------- -->
+    <section id="plan-b" class="card alerta" hidden>
+      <h2>Ingresa tu zona manualmente</h2>
+      <p id="plan-b-motivo" class="descripcion">
+        No pudimos obtener tu ubicación automáticamente. Elige tu zona o
+        escribe tu dirección para continuar sin bloquear el reporte.
+      </p>
+
+      <label for="select-zona">Zona / ciudad</label>
+      <select id="select-zona">
+        <option value="">— Selecciona una zona —</option>
+        <option value="Centro">Centro</option>
+        <option value="Norte">Norte</option>
+        <option value="Sur">Sur</option>
+        <option value="Oriente">Oriente</option>
+        <option value="Poniente">Poniente</option>
+        <option value="Periferia">Periferia</option>
+        <option value="Rural">Rural / fuera de ciudad</option>
+      </select>
+
+      <label for="input-direccion">Dirección o referencia (opcional)</label>
+      <input id="input-direccion" type="text"
+             placeholder="Ej. Av. Principal #123, colonia centro">
+
+      <div class="controles">
+        <button id="btn-guardar-zona" type="button">Guardar zona manual</button>
+      </div>
+      <p id="mensaje-zona" class="estado"></p>
+
+      <details>
+        <summary>¿Cómo reactivar el permiso de ubicación en tu navegador?</summary>
+        <ul>
+          <li>
+            <strong>Chrome / Android:</strong> toca el candado o el ícono de la
+            barra de direcciones → "Configuración del sitio" → "Ubicación" →
+            "Permitir".
+          </li>
+          <li>
+            <strong>Safari / iPhone:</strong> Ajustes → Safari → Ubicación →
+            "Permitir". Recuerda que Safari y la PWA instalada en la pantalla de
+            inicio guardan permisos por separado.
+          </li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <!-- ORDEN DE CARGA OBLIGATORIO: geo-helper.js ANTES que app.js -->
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
